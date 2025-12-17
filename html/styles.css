@@ -1,0 +1,68 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  gap: 10px;
+}
+
+.cell {
+  width: 100px;
+  height: 100px;
+  background-color: #f3f3f3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* X and O styles */
+.cell.X::before {
+  content: "X";
+  color: red;
+}
+
+.cell.O::before {
+  content: "O";
+  color: blue;
+}
+
+/* Winning message */
+.winning-message {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.4);
+  z-index: 10;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.winning-message.show {
+  display: flex;
+}
+
+.winning-message .message-text {
+  background: #fff;
+  padding: 20px 30px;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+#restartButton, .winning-message button {
+  margin-top: 12px;
+  padding: 8px 14px;
+  font-size: 1rem;
+  cursor: pointer;
+}
